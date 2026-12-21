@@ -1,7 +1,7 @@
 # Digitribe · Electribe 2 REBORN
 
 
-**Publisher: Sk0ll0 Tek** · **Digitribe 92 alpha 7 fix5** · boot menu + 8 apps · Studio 2.5 rev5 · Experimental
+**Publisher: Sk0ll0 Tek** · **NEW: Digitribe 93a1 · DIGIBOOT** · stable line 92 alpha 7 fix5 · Studio 2.5 rev5 · Experimental
 
 **BUONASSSSEEEEEEEEEEEEEEEEERAAAA** 
 <img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/232194a5-08ee-4403-ad24-cb0576cd7641" />
@@ -10,9 +10,31 @@
 
 Digitribe is alternative firmware for the KORG Electribe 2 Sampler (E2S) and Electribe 2 Synth (e2). Digitribe Studio is its desktop companion. It sets up the E2S, edits sounds, maps ten-hit kits, backs up projects and reads diagnostics. Studio never writes the E2S internal flash.
 
+## 🆕 Digitribe 93a1 · DIGIBOOT — new SD card in 3 steps
+
+1. Download **one** ZIP for your card:
+
+| Your SD card | Download | Starts |
+|---|---|---|
+| **4–32 GB** (16 GB tested on an e2 synth) | **[SDHC pack](https://github.com/sk0ll0-dot/Digitribe/raw/main/93a1/Digitribe93a1-SD-SDHC-4to32GB.zip)** | DIGIBOOT menu: Digitribe, Games, VJ, Touch FX |
+| **1 GB** (old standard SD) | **[1 GB pack](https://github.com/sk0ll0-dot/Digitribe/raw/main/93a1/Digitribe93a1-SD-1GB.zip)** | Digitribe directly |
+
+2. Format the card **FAT32** (this erases it; on the 1 GB card use 4 KB clusters) and unzip the pack straight onto it.
+3. Insert with the Electribe off, then switch on.
+
+**Empty card only.** On a card you already use, the pack would overwrite your saves: follow the [93a1 upgrade guide](93a1/README.md#already-have-a-working-93a1-card).
+
+The Electribe must already have the Digitribe dual boot: see [Install](#install), step 1.
+
+![DIGIBOOT screens](93a1/DIGIBOOT.png)
+
+"SD unavailable"? Copy the two files in [`93a1/ADD-IF-MISSING/`](93a1/ADD-IF-MISSING) to the card root, only if they are not there.
+
+Experimental: the new splash screens were checked in emulation only. [Full 93a1 guide](93a1/README.md) · [SD findings and STOP codes](93a1/FINDINGS.md)
+
 ## Download
 
-Everything is in this repository: click a file, then **Download raw file** (↓). Or grab it all: **[Download ZIP](https://github.com/sk0ll0-dot/Digitribe/archive/refs/heads/main.zip)**.
+The sections below are for **92 alpha 7 fix5**. Everything is in this repository: click a file, then **Download raw file** (↓). Or grab it all: **[Download ZIP](https://github.com/sk0ll0-dot/Digitribe/archive/refs/heads/main.zip)**.
 
 | File | What it is | Who needs it |
 |---|---|---|
@@ -81,15 +103,17 @@ One SD card, eight apps. Switch on, turn the knob, press PLAY.
 
 | Item | Evidence |
 |---|---|
+| 93a1 card setups (16 GB on e2 synth, 4 GB, 1 GB) | Run on hardware, before the new splash screens |
 | Dual boot, boot menu, Digitribe 92 fix2 | Run on the developer's E2S |
 | Digitribe fix3–fix5 | Simulation-tested, not yet on hardware |
 | Studio rev5 | Full page test (80/80) through the Linux app. Windows and macOS: built, not run, unsigned |
-| **e2 synth (anything)** | **Untested on hardware** |
+| **92 alpha 7 and Studio on the e2 synth** | **Untested on hardware** |
 
 ## Repository
 
 | Folder | Contents |
 |---|---|
+| `93a1/` | 93a1 SD packs, guide, loader sources, rollback loaders, verification logs |
 | `studio/` | Studio rev5 apps and the full Studio manual |
 | `bootloader/` | the boot menu (`SD-ROOT/KORG/hacktribe/DGTBOOT.BIN`) and its notes |
 | `apps/` | `SD-ROOT/` card files, `CARD-ONCE/` blank saves, VJ 02 alternative, Hello example, `check_card.py` |
