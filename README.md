@@ -1,4 +1,3 @@
-
 # Digitribe · Electribe 2 REBORN
 
 
@@ -12,14 +11,15 @@ Digitribe is alternative firmware for the KORG Electribe 2 Sampler (E2S) and Ele
 <img width="5120" height="3840" alt="IMG260514-172551-000014F" src="https://github.com/user-attachments/assets/6c89c8d5-2333-476c-b758-acfbf3c03b43" />
 ## Download
 
-All files are on the **[latest release](https://github.com/sk0ll0-dot/Digitribe/releases/latest)**.
+Everything is in this repository: click a file, then **Download raw file** (↓). Or grab it all: **[Download ZIP](https://github.com/sk0ll0-dot/Digitribe/archive/refs/heads/main.zip)**.
 
 | File | What it is | Who needs it |
 |---|---|---|
-| [Digitribe-Studio-2.5-91r2-rev5-Windows.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Windows.zip) · [Linux](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Linux.zip) · [macOS](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-macOS.zip) | **Studio**, the PC app: dual boot, USB boot, sounds, kits, backups | Everyone, once to install |
-| [Digitribe92a7-fix5-SD-CARD-rev2.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe92a7-fix5-SD-CARD-rev2.zip) | **SD card files**: boot menu, Digitribe 92 fix5, Games, VJ, Touch FX | New card, or adding the boot menu |
-| [Digitribe92a7-fix5-UPDATE-rev2.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe92a7-fix5-UPDATE-rev2.zip) | **USB update** to 92 fix5, with its updater page | Already on Digitribe 88–92 |
-| [SHA256SUMS-v92a7-fix5-rev2.txt](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/SHA256SUMS-v92a7-fix5-rev2.txt) | Checksums | Optional |
+| [Windows](https://github.com/sk0ll0-dot/Digitribe/blob/main/studio/Digitribe-Studio-2.5-91r2-rev5-Windows.zip) · [Linux](https://github.com/sk0ll0-dot/Digitribe/blob/main/studio/Digitribe-Studio-2.5-91r2-rev5-Linux.zip) · [macOS](https://github.com/sk0ll0-dot/Digitribe/blob/main/studio/Digitribe-Studio-2.5-91r2-rev5-macOS.zip) · [Manual (PDF)](https://github.com/sk0ll0-dot/Digitribe/blob/main/studio/Studio-Manual.pdf) | **Studio 2.5 rev5**, the PC app: dual boot, USB boot, sounds, kits, backups | Everyone, once to install |
+| [`apps/SD-ROOT/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/apps/SD-ROOT) + [`bootloader/SD-ROOT/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/bootloader/SD-ROOT) | **SD card files**: boot menu, Digitribe 92 fix5, Games, VJ, Touch FX | New card, or adding the boot menu |
+| [`apps/CARD-ONCE/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/apps/CARD-ONCE) | Empty save files | New card only |
+| [`digitribe/UPDATE/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/digitribe/UPDATE) · [updater page](https://github.com/sk0ll0-dot/Digitribe/blob/main/digitribe/Studio-Audio-92a7-fix5-rev1.html) | **USB update** to 92 fix5 | Already on Digitribe 88–92 |
+| [SHA256SUMS.txt](https://github.com/sk0ll0-dot/Digitribe/blob/main/SHA256SUMS.txt) | Checksums | Optional |
 
 No KORG firmware, `SYSTEM.VSB` or Hacktribe patch is included. Get them from [KORG Support](https://www.korg.com/us/support/download/) and the [Hacktribe repository](https://github.com/bangcorrupt/hacktribe).
 
@@ -33,20 +33,21 @@ Back up your SD card first.
 3. Copy the files Studio makes to the card and run the system update on the Electribe, as for Hacktribe. Keep the `RESTORE` backup.
 
 **2. The SD card**
-1. Extract `Digitribe92a7-fix5-SD-CARD-rev2.zip`.
-2. Copy everything in `SD-ROOT/` to the card root.
-3. New card only: also copy `NEW-CARD-ONLY/*` (empty save files; on a used card they would overwrite your patterns).
-4. Card in while off, switch on. Pick an app with a pad or the knob, press PLAY.
+1. Copy the contents of [`bootloader/SD-ROOT/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/bootloader/SD-ROOT) (the `KORG/hacktribe/DGTBOOT.BIN` boot menu) and [`apps/SD-ROOT/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/apps/SD-ROOT) to the card root.
+2. New card only: also copy [`apps/CARD-ONCE/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/apps/CARD-ONCE) files (empty save files; on a used card they would overwrite your patterns).
+3. Card in while off, switch on. Pick an app with a pad or the knob, press PLAY.
 
-**Already on Digitribe 88–92?** Extract `Digitribe92a7-fix5-UPDATE-rev2.zip` and follow `HOW-TO-UPDATE-92a7-fix5-rev1.txt` (USB, no card swap).
+Full card guide: [SD-CARD-READ-ME-FIRST.txt](https://github.com/sk0ll0-dot/Digitribe/blob/main/release/SD-CARD-READ-ME-FIRST.txt).
 
-Something wrong? Card out and switch on: plain Hacktribe starts. See the [debrick guide](docs/Digitribe-Debrick-91r2-rev1.txt).
+**Already on Digitribe 88–92?** Use the files in [`digitribe/UPDATE/`](https://github.com/sk0ll0-dot/Digitribe/tree/main/digitribe/UPDATE) and follow [HOW-TO-UPDATE-92a7-fix5-rev1.txt](https://github.com/sk0ll0-dot/Digitribe/blob/main/digitribe/HOW-TO-UPDATE-92a7-fix5-rev1.txt) (USB, no card swap).
+
+Something wrong? Card out and switch on: plain Hacktribe starts. See the [debrick guide](https://github.com/sk0ll0-dot/Digitribe/blob/main/docs/Digitribe-Debrick-91r2-rev1.txt).
 
 ## Boot menu + apps
 
 One SD card, eight apps. Switch on, turn the knob, press PLAY.
 
-[![Digitribe running on an E2S](screens/Digitribe-on-E2S-photo-rev1.png)](https://www.instagram.com/reel/DhGxUEIInZr/) ![Boot menu](screens/BootMenu-rev1.png)
+[![Digitribe running on an E2S](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/Digitribe-on-E2S-photo-rev1.png)](https://www.instagram.com/reel/DhGxUEIInZr/) ![Boot menu](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/BootMenu-rev1.png)
 
 **[▶ Watch it played on an E2S](https://www.instagram.com/reel/DhGxUEIInZr/)**
 
@@ -58,7 +59,7 @@ One SD card, eight apps. Switch on, turn the knob, press PLAY.
 | 4 | **Touch FX**: XY pad effects, with Reverb and Pitch |
 | 5–8 | Hello example and free slots for your own apps |
 
-**[How the boot menu works](docs/BOOTLOADER.md)** · **[Make your own app](docs/HOW-TO-CODE-A-BOOT-APP-rev2.txt)** · [Controls map](digitribe/DIGITRIBE-CONTROLS-MAP-92-rev1.txt) · [Full feature guide](docs/FULL-FEATURE-GUIDE-rev10-rev1.png)
+**[How the boot menu works](https://github.com/sk0ll0-dot/Digitribe/blob/main/docs/BOOTLOADER.md)** · **[Make your own app](https://github.com/sk0ll0-dot/Digitribe/blob/main/docs/HOW-TO-CODE-A-BOOT-APP-rev2.txt)** · [Controls map](https://github.com/sk0ll0-dot/Digitribe/blob/main/digitribe/DIGITRIBE-CONTROLS-MAP-92-rev1.txt) · [Full feature guide](https://github.com/sk0ll0-dot/Digitribe/blob/main/docs/FULL-FEATURE-GUIDE-rev10-rev1.png)
 
 ## What's new
 
@@ -66,14 +67,14 @@ One SD card, eight apps. Switch on, turn the knob, press PLAY.
 * No zipper noise: Level, Tone, Resonance, Send and Mix glide.
 * No `DT128S.DGT` on the card? It warns you (a PC is safer), then SHIFT+WRITE creates it.
 
-![Save file warning](screens/Digitribe-fix5-SaveWarning-rev1.png)
+![Save file warning](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/Digitribe-fix5-SaveWarning-rev1.png)
 
 **Studio 2.5 rev5**
 * e2 synth dual boot fixed. Earlier Studios gave every synth file the synth header, which an e2 already on Hacktribe refuses. Now the card carries both: synth header for KORG synth firmware, sampler header for Hacktribe. Made a synth card before? Make it again.
 
 **Know before you try**
 * 92 doesn't read projects saved in 88–91. They stay on the card.
-* Takes and the 1024K sample bank need `DTTAKES.DGT` and `DTSAMPLE.DGT`: get them from the media release, [`Digitribe92-MEDIA-FILES-rev2.zip`](media/Digitribe92-MEDIA-FILES-rev2.zip). Copy them only to a card that doesn't have them yet.
+* Takes and the 1024K sample bank need `DTTAKES.DGT` and `DTSAMPLE.DGT`: get them from the media release, [`Digitribe92-MEDIA-FILES-rev2.zip`](https://github.com/sk0ll0-dot/Digitribe/blob/main/media/Digitribe92-MEDIA-FILES-rev2.zip). Copy them only to a card that doesn't have them yet.
 
 ## Status
 
@@ -111,4 +112,4 @@ One SD card, eight apps. Switch on, turn the knob, press PLAY.
 * **Digitribe** and **Digitribe Studio**: Sk0ll0 Tek.
 * Built on **Freetribe** by bangcorrupt and contributors (AGPL-3.0-or-later). Runs on **Hacktribe 2**.
 * Studio soundtrack: **Team AiR – Digital Insanity (Welcome To Our World)**, a tribute. All rights belong to its authors.
-* Licence: [AGPL-3.0-or-later](LICENSE). Fonts: [FONT-LICENSE.txt](FONT-LICENSE.txt).
+* Licence: [AGPL-3.0-or-later](https://github.com/sk0ll0-dot/Digitribe/blob/main/LICENSE). Fonts: [FONT-LICENSE.txt](https://github.com/sk0ll0-dot/Digitribe/blob/main/FONT-LICENSE.txt).
