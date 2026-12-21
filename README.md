@@ -1,7 +1,6 @@
 
 # Digitribe · Electribe 2 REBORN
-<img width="528" height="272" alt="2" src="https://github.com/user-attachments/assets/bb93d5d3-4137-4322-bb0d-a8ec7799b35c" />
-<img width="528" height="272" alt="1" src="https://github.com/user-attachments/assets/acb46142-69c2-495c-9a1f-6176a709180d" />
+
 
 **Publisher: Sk0ll0 Tek** · **Digitribe 92 alpha 7 fix5** · boot menu + 8 apps · Studio 2.5 rev5 · Experimental
 
