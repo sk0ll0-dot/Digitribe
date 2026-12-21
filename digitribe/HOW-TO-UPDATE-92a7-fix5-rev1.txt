@@ -1,0 +1,57 @@
+==================================================================================
+                   HOW TO UPDATE TO DIGITRIBE 92 ALPHA 7 FIX5
+             8 pages / 128 steps  -  from Digitribe build 88, 89, 90, 91
+==================================================================================
+
+  ALPHA. Back up the whole card before you start.
+
+  +-- IN THIS PACK --------------------------------------------------------------+
+  | Studio-Audio-92a7-fix5-rev1.html     the Studio with the 92 updater          |
+  | UPDATE/  Digitribe92a7-fix5-UPDATE-Pulse10-rev1.dgt    (Pulse 10 kit)        |
+  |          Digitribe92a7-fix5-UPDATE-LegacySD-rev1.dgt   (your SD samples)     |
+  | CARD-ONCE/  DT128S.DGT  DT128P.DGT   blank 128-step save + pattern files     |
+  +------------------------------------------------------------------------------+
+
+  PART A - THE CARD, ONCE  (power off, card out)
+  [1] Copy the whole card to your computer. That is your way back.
+  [2] Copy DT128S.DGT and DT128P.DGT from CARD-ONCE to the card ROOT.
+      92 saves ONLY into these two files. Without them it cannot save.
+      (fix5 can make DT128S.DGT itself: SAVE > warning > SHIFT+WRITE.
+       The PC copy is still the safer way.)
+  [3] Coming from build 88, 89 or 90: open Studio-Audio-92a7-fix5-rev1.html
+      in Chrome or Edge > First install > System Inspector, choose the
+      card's root folder. It must say "Update check   Expected 88" (or 89/90).
+      Blocked? Stop and send the text. DO NOT CLOSE THIS STUDIO WINDOW.
+
+  PART B - THE UPDATE  (card back in, USB)
+  [4] Card in while off. Switch on, wait for Digitribe. Plug in USB.
+  [5] Studio > Update > Connect. Choose ONE file from UPDATE.
+      Studio must say "Digitribe 92a7 fix5 update package verified".
+  [6] Press "Update & Install". Hands off until "Read-back verified".
+  [7] Unplug USB, switch off, switch on. The screen shows build 92a7f5.
+
+  +-- NEVER CHOOSE THESE IN THE UPDATER -----------------------------------------+
+  |   DIGIBOOT.DGT  DTSAVE.DGT  DT128S.DGT  DT128P.DGT  DTTAKES.DGT  DTKIT.DGT   |
+  |   DTSAMPLE.DGT  DGTAPP.BIN  DGTEXT.BIN  DGTBOOT.BIN SYSTEM.VSB               |
+  |   Studio refuses them, even renamed, and installs nothing.                   |
+  +------------------------------------------------------------------------------+
+
+  +-- WARNING -------------------------------------------------------------------+
+  | Turn the power off or touch anything during the update and Margaret          |
+  | Thatcher will rise from the dead. A bricked Electribe will be the last of    |
+  | your problems.                                                               |
+  +------------------------------------------------------------------------------+
+
+  * Your old patterns in DTSAVE.DGT stay on the card but 92 does not read them.
+    92 starts with empty 128-step slots. Going back to your old build brings
+    them back (restore DGTAPP.BIN + DGTEXT.BIN from your backup).
+  * Takes and the 1024K sample bank need DTTAKES.DGT / DTSAMPLE.DGT. They are
+    not in this pack. Everything else works without them.
+  * Won't start? Switch off, card out: plain Hacktribe starts. Copy the old
+    DGTAPP.BIN and DGTEXT.BIN back from your backup.
+  * Boots on the E2S (hardware). Updater, file checks and the exact bytes
+    delivered: simulation. USB audio, load timing, 128-step saves: not yet
+    confirmed on hardware.
+
+  Sk0ll0 Tek  -  Digitribe 92 alpha 7 fix5  -  built on Freetribe (AGPL-3.0)
+==================================================================================

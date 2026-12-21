@@ -1,0 +1,59 @@
+==================================================================================
+                                  DEBRICK  GUIDE
+                      keep calm, it is probably not bricked
+==================================================================================
+
+  .------------------------------------.    .------------------------------------.
+  | (o) (o) (o) (o)    .------------.  |    | (o) (o) (o) (o)    .------------.  |
+  |  o   o   o   o     |    x_x     |  |    |  o   o   o   o     |    ^_^     |  |
+  | (o) (o) (o) (o)    '------------'  |    | (o) (o) (o) (o)    '------------'  |
+  |                      .----------.  |    |                      .----------.  |
+  | [][][][][][][][]     |  X   Y   |  |    | [][][][][][][][]     |  X   Y   |  |
+  | [][][][][][][][]     '----------'  |    | [][][][][][][][]     '----------'  |
+  '------------------------------------'    '------------------------------------'
+                  PANIC                                    NO PANIC
+
+  +-- FIRST, THE GOOD NEWS ------------------------------------------------------+
+  | Digitribe lives on the SD card. Studio never flashes.                        |
+  | Without the card, the dual boot simply starts Hacktribe.                     |
+  | So: card out, power on. That fixes most 'bricks'.                            |
+  +------------------------------------------------------------------------------+
+
+  [A] DIGITRIBE WON'T START OR FREEZES
+      Switch off. Remove the card. Switch on: Hacktribe starts.
+      Make a fresh FAT32 card, copy SD-ROOT from the SD kit again,
+      check the files against SHA256SUMS. Try again.
+      Or skip the card: Studio > USB boot.
+
+  [B] I WANT PLAIN HACKTRIBE BACK
+      Run the system update with KORG/hacktribe/RESTORE/HACKTRIBE.VSB
+      (Studio put it there in step 2 of the tutorial).
+
+  [C] I WANT STOCK KORG BACK
+      Run the system update with KORG's own E2S 2.02 SYSTEM.VSB.
+
+  [D] SCREEN DEAD AFTER AN INTERRUPTED UPDATE
+      (Margaret says hi.)
+      Run the system update again with a good file: the ZIP from Studio,
+      or KORG's own file, on a freshly formatted card.
+      If the Electribe will not even start the updater, it needs KORG
+      service. Nothing on an SD card can fix that, so do not keep trying.
+
+  [E] STILL STUCK
+      Studio > Live logs > 'Run USB checks + export'.
+      Email the JSON to sk0ll0tek@gmail.com,
+      subject 'Digitribe bug report'. Say what you did, step by step.
+
+  +-- NEVER ---------------------------------------------------------------------+
+  | Swap cards while it is switched on.                                          |
+  | Factory reset 'to see if it helps'.                                          |
+  | Flash random SYSTEM.VSB files from the internet.                             |
+  | Touch anything while an update is running.                                   |
+  +------------------------------------------------------------------------------+
+
+  * Tested in simulation: the dual boot falls back to Hacktribe with no card,
+    no file or a damaged file. Hardware: the dual boot runs on the developer's
+    E2S. Card startup of 91r2 is not confirmed on hardware yet.
+
+  Sk0ll0 Tek  -  Digitribe 91r2  -  built on Freetribe (AGPL-3.0) and Hacktribe
+==================================================================================

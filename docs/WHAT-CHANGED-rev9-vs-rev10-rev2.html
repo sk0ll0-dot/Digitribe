@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sk0ll0 Tek - rev9 vs rev10</title><style>body{background:#0d0f12;color:#7cffb2;margin:0;padding:24px}pre{font:16px/1.35 "DejaVu Sans Mono",Consolas,monospace;margin:0 auto;width:max-content;white-space:pre}figure{display:inline-block;margin:10px 14px;text-align:center}.row{text-align:center;margin:8px 0 18px}img{width:430px;image-rendering:pixelated;border:2px solid #489068}figcaption{color:#62ca8f;font:15px "DejaVu Sans Mono",monospace;margin-top:6px}@media(max-width:700px){img{width:90vw}pre{font-size:11px}}</style></head><body><pre>==================================================================================
+                              REV9  &gt;&gt;&gt;  REV10
+                 what changed, side by side  -  Sk0ll0 Tek E2S apps
+==================================================================================
+
+  GAMES  (pad 2)  -  menu
+  .------------------------------------.    .------------------------------------.
+  | GAMES                     SOUND ON |    | GAMES                     SOUND ON |
+  |  &gt; 1 Pulse Rally        0-0      &lt; |    |  &gt; 1 Pulse Rally        0-0      &lt; |
+  |    2 Flux Drop            0        |    |    2 Flux Drop            0        |
+  |    3 Coil Snake           0        |    |    3 Coil Snake           0        |
+  |    4 Tribogochi                    |    |    4 Tribogochi                    |
+  |    PLAY go          EXIT back      |    |    5 Pad Echo             6        |
+  &#x27;------------------------------------&#x27;    &#x27;------------------------------------&#x27;
+               REV9: 4 GAMES                       REV10: 5 GAMES, NEW BEST SAVED
+
+  GAMES  -  the new game 5, Pad Echo
+  .------------------------------------.    .------------------------------------.
+  | Listen                           3 |    | Your turn                        3 |
+  |                                    |    |                                    |
+  |  [ ][ ][#][ ][ ][ ][ ][ ]          |    |  [ ][ ][ ][ ][#][ ][ ][ ]          |
+  |  [ ][ ][#][ ][ ][ ][ ][ ]          |    |  [ ][ ][ ][ ][#][ ][ ][ ]          |
+  |   1  2  3  4  5  6  7  8           |    |   1  2  3  4  5  6  7  8           |
+  |                                    |    |  ==========                        |
+  &#x27;------------------------------------&#x27;    &#x27;------------------------------------&#x27;
+     THE E2S PLAYS THE PHRASE ON PADS 1-8       YOU REPEAT IT. BAR = HOW FAR YOU ARE
+     Wrong pad or 3 s with no pad = game over. Each round: +1 step, a bit faster.
+
+  TOUCH FX  (pad 4)  -  turning the dial on an insert
+  .------------------------------------.    .------------------------------------.
+  |                                    |    |                                    |
+  |  ... COMB &gt; EDGE &gt; OFF &gt; LOWPASS   |    |  ... COMB &gt; EDGE &gt; REVERB &gt; PITCH  |
+  |                                    |    |              &gt; OFF &gt; LOWPASS ...   |
+  |                                    |    |                                    |
+  |  16 choices                        |    |  18 choices                        |
+  &#x27;------------------------------------&#x27;    &#x27;------------------------------------&#x27;
+          REV9: NO REVERB, NO PITCH           REV10: REVERB  X size   Y damping
+                                                     PITCH   X -12..+12 semitones
+
+  +-- WARNING -------------------------------------------------------------------+
+  | !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!             |
+  |                                                                              |
+  | Pitch at +12 semitones turns your kick drum into a chipmunk. That is         |
+  | a feature. Four Reverbs at once may make the DSP sweat: if it clicks,        |
+  | that is the DSP, not Margaret Thatcher. Probably.                            |
+  |                                                                              |
+  | If you copy DG4APP.BIN WITHOUT the new DG4EXT.BIN, Thatcher rises from       |
+  | the dead and Reverb does nothing. Copy both. Always both.                    |
+  |                                                                              |
+  | !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!             |
+  +------------------------------------------------------------------------------+
+
+  +-- ALL APPS AT A GLANCE ------------------------------------------------------+
+  |                  REV9                         REV10                          |
+  |  Boot menu       rev6                         rev6 (same file)               |
+  |  Digitribe       not in this pack             not in this pack               |
+  |  Games           4 games, sound (G3)          5 games: + Pad Echo (G4)       |
+  |  VJ 01           unchanged                    unchanged                      |
+  |  VJ 02 (Alt)     audio (V4)                   unchanged                      |
+  |  Touch FX        tempo + sync (T3)            + Reverb, + Pitch (T4)         |
+  |  DG4EXT.BIN      same as rev8                 NEW: copy it with DG4APP       |
+  |  Save files      GAMESCOR, DG4PATCH, VJSHOW   same files, old ones still OK  |
+  |  Docs            -                            + HOW-TO-CODE-A-BOOT-APP       |
+  |  Example app     -                            + Hello E2S for pad 5          |
+  +------------------------------------------------------------------------------+
+
+  +-- WHAT TO COPY WHEN COMING FROM REV9 ----------------------------------------+
+  |  SD-ROOT/DG2APP.BIN + DG2EXT.BIN    Games    (copy both)                     |
+  |  SD-ROOT/DG4APP.BIN + DG4EXT.BIN    Touch FX (copy both, DG4EXT changed)     |
+  |  Nothing else. Keep your .DAT files: your saves and best scores stay.        |
+  |  Optional: Examples/Hello-DG5/DG5APP.BIN + DG5EXT.BIN for pad 5.             |
+  +------------------------------------------------------------------------------+
+
+  * Everything new in rev10 is tested in simulation only (Tests/*rev10.txt).
+    Hardware so far: the boot menu and every app start and can be navigated
+    (rev7 builds). Listen to Reverb and Pitch, play Pad Echo, and report.
+
+  Sk0ll0 Tek  -  E2S apps rev10  -  built on Freetribe (AGPL-3.0) and Hacktribe
+==================================================================================
+</pre></body></html>

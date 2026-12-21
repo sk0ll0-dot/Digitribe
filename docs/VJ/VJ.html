@@ -1,0 +1,148 @@
+<!doctype html><meta charset=utf-8><title>Sk0ll0 Tek • VJ 01</title>
+<style>
+*{box-sizing:border-box}body{background:#080e13;color:#bed3d9;font:14px monospace;margin:3vw auto;width:min(94vw,1150px);accent-color:#53f9dd}
+h1{color:#55ffdf;letter-spacing:-2px;margin:0;font:900 32px Arial}header,section{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+header{justify-content:space-between}main{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+canvas{width:100%;aspect-ratio:16/9;background:black;border:1px solid #26494f}canvas:fullscreen{height:100%;border:none}
+button,select,input{font:inherit;background:#14232e;color:inherit;padding:9px;border:1px solid #345160;border-radius:4px}button{cursor:pointer}button:hover,button.on{color:#05121c;background:#53f9dd}button.stop{background:#ff617c;color:#110b11}
+#pads,#desk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#desk{grid-template-columns:1fr 1fr}label{background:#111e27;padding:10px}input[type=range]{width:100%;padding:0}input[type=number]{width:75px}
+small{color:#8eafbe}#strip{display:flex;gap:2px;height:20px;margin-top:6px}i{flex:1}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>SK0LL0 TEK &nbsp; / &nbsp; VJ 01</h1><span id=status>PREVIEW</span><button class=stop id=cut>BLACKOUT · SPACE</button></header>
+<main><div><canvas width=960 height=540></canvas><div id=strip></div><div id=pads></div>
+<section><button id=store>Store next look</button><button id=full>Project fullscreen</button><small>Esc to return</small></section></div>
+<div><small>01 &nbsp; PERFORMANCE</small><div id=desk></div>
+<section><button id=mic>Connect audio</button><button id=midi>Connect MIDI</button></section>
+<section><select id=ports><option>MIDI input</option></select></section>
+<small>02 &nbsp; ART-NET / RGB PATCH</small>
+<section>Start <input id=addr type=number min=1 max=510 value=1> Count <input id=count type=number min=1 max=170 value=12>
+<select id=order><option>RGB</option><option>GRB</option><option>BRG</option><option>BGR</option><option>GBR</option><option>RBG</option></select></section>
+<section><button id=arm>Arm output</button><button id=save>Save show</button><button id=load>Load show</button></section>
+<div id=msg>Preview only. Connect a bridge for fixtures.</div></div></main>
+<script>
+const $=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d'),tau=2*Math.PI
+let v=[80,8,105,42,70,42,70,64],names=['Master','Hue','Saturation','Rate','Audio gain','Fade','Depth','Zoom']
+let looks=Array.from({length:8},(_,i)=>[80,i*16,110,42,70,42,70,64]),scene=0,mode=0,black=false,run=true,react=true,store=false,armed=false,lastTap=0,bpm=120,phase=0,prev=0,armedAt=0,pulse=0,port=null,an=null,stream=null,ctx=null,buf=new Uint8Array(1024),bands=[0,0,0],level=0,hue=0,lastSend=0,busy=false
+const say=s=>$('msg').textContent=s
+names.forEach((name,i)=>{
+ let l=document.createElement('label');l.innerHTML=name+' <b></b><input type=range min=0 max=127>'
+ l.lastChild.oninput=e=>{v[i]=+e.target.value;sync()};$('desk').append(l)
+})
+function sync(){
+ Array.from($('desk').children).forEach((l,i)=>{l.lastChild.value=v[i];l.children[0].textContent=v[i]})
+ Array.from($('pads').children).forEach((b,i)=>b.classList.toggle('on',[scene,8+mode,react?13:-1,run?14:-1,black?15:-1].includes(i)))
+ $('store').classList.toggle('on',store);$('arm').classList.toggle('on',armed)
+ $('arm').textContent=armed?'Disarm output':'Arm output'
+}
+function stop(){black=true;armed=false;store=false;sync()}
+function pad(i){
+ if(i<8){
+  if(store){looks[i]=v.slice();store=false;say('Captured look '+(i+1))}
+  scene=i;v=looks[i].slice()
+ }else if(i<12)mode=i-8
+ else if(i===12){let now=performance.now(),dt=now-lastTap;if(lastTap&&dt>250&&dt<2000){bpm=60000/dt;v[3]=64}lastTap=now;phase=0}
+ else if(i===13)react=!react
+ else if(i===14){if(black){black=false;run=true}else run=!run}
+ else stop()
+ sync()
+}
+;['Ember','Honey','Lime','Mint','Ice','Cobalt','UV','Rose','Wash','Chase','Mirror','Wave','Tap','Audio','Run','Black'].forEach((s,i)=>{
+ let b=document.createElement('button');b.textContent=(i+1)+' '+s;b.onclick=()=>pad(i);$('pads').append(b)
+})
+$('store').onclick=()=>{store=!store;sync()}
+$('cut').onclick=stop
+$('full').onclick=()=>c.requestFullscreen()
+window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();stop()}}
+$('mic').onclick=async()=>{
+ if(stream){stream.getTracks().forEach(t=>t.stop());ctx.close();an=stream=null;$('mic').textContent='Connect audio';return}
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,autoGainControl:false,noiseSuppression:false}})
+ ctx=new AudioContext();await ctx.resume();an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.55
+ ctx.createMediaStreamSource(stream).connect(an);$('mic').textContent='Disconnect audio';react=true;sync()
+ }catch(e){say(String(e))}
+}
+function midi(data){
+ let [s,k,x]=data;if(s!==191)return
+ if(k===119){pulse=performance.now();return}
+ if(k>=20&&k<=27){v[k-20]=x;sync()}
+ if(k>=40&&k<=55&&x===127)pad(k-40)
+}
+$('midi').onclick=async()=>{
+ try{
+ let access=await navigator.requestMIDIAccess(),p=$('ports');p.replaceChildren()
+ for(let item of access.inputs.values())p.add(new Option(item.name,item.id))
+ p.onchange=()=>{if(port)port.onmidimessage=null;stop();pulse=0;port=access.inputs.get(p.value);if(port)port.onmidimessage=e=>midi(e.data);say(port?'Press Run for preview':'No MIDI inputs')}
+ p.onchange()
+ }catch(e){say(String(e))}
+}
+function patch(){
+ let a=+$('addr').value,n=+$('count').value
+ if(!Number.isInteger(a)||!Number.isInteger(n)||a<1||n<1||a+3*n>513)return null
+ return [a-1,n,$('order').value]
+}
+for(let id of ['addr','count','order'])$(id).oninput=stop
+$('arm').onclick=()=>{
+ if(armed)return stop()
+ if(location.origin!=='http://127.0.0.1:8765'||!patch()||black)return say('Start bridge, check patch and press Run first.')
+ if(port&&(!pulse||performance.now()-pulse>1100))return say('Waiting for slot 3 heartbeat')
+ armed=true;armedAt=performance.now();sync();say('Sending to local bridge. Check node separately.')
+}
+$('save').onclick=()=>{localStorage.setItem('vj01',JSON.stringify({looks,mode,bpm,patch:patch()}));say('Saved on this browser')}
+$('load').onclick=()=>{
+ let s=JSON.parse(localStorage.getItem('vj01'));if(!s)return say('No saved show')
+ stop();looks=s.looks;mode=s.mode;bpm=s.bpm;if(s.patch){$('addr').value=s.patch[0]+1;$('count').value=s.patch[1];$('order').value=s.patch[2]}pad(0);say('Loaded. Press Run.')
+}
+function rgb(h,l){
+ return [0,4,2].map(k=>Math.round(255*l*(1-v[2]/127*Math.max(0,Math.min(1,(k+h*6)%6,4-(k+h*6)%6)))))
+}
+function draw(t){
+ if(armed&&t-prev>650)stop()
+ let dt=Math.min(.1,(t-prev)/1000);prev=t
+ if(armed&&port&&t-pulse>1100){stop();say('MIDI lost. Output disarmed.')}
+ if(an&&react){
+  an.getByteFrequencyData(buf)
+  let edges=[35,180,2200,12000].map(f=>Math.min(1024,Math.round(f*2048/ctx.sampleRate)))
+  bands=bands.map((_,j)=>{let b=buf.slice(edges[j],edges[j+1]);return Math.min(1,b.reduce((a,x)=>a+x,0)/Math.max(1,b.length)/255*v[4]/50)})
+ }else bands=[0,0,0]
+ let [bass,mid,high]=bands,speed=bpm*2**((v[3]-64)/64)
+ if(run)phase+=dt*speed/60
+ let fade=1-Math.exp(-dt/(.025+v[5]/85)),depth=v[6]/127
+ level+=fade*(v[0]/127*(an&&react?.25+.75*bass:1)-level)
+ let diff=(v[1]/128-hue+1.5)%1-.5;hue=(hue+fade*diff+1)%1
+ let pat=patch(),[a,n,order]=pat||[0,12,'RGB'],frame=new Uint8Array(512),strip=$('strip')
+ if(strip.children.length!==n)strip.innerHTML='<i></i>'.repeat(n)
+ g.fillStyle='black';g.fillRect(0,0,960,540)
+ for(let j=0;j<n;j++){
+  let x=(j+.5)/n,w=mode===0?1:.55+.45*Math.cos(tau*((mode===2?Math.abs(2*x-1):x)*(mode===3?3:1)-phase/4))
+  let col=rgb((hue+mid*.15+x*depth*.18)%1,black?0:level*(1-depth+w*depth))
+  strip.children[j].style.background='rgb('+col.join(',')+')'
+  for(let k=0;k<3;k++)frame[a+3*j+k]=col['RGB'.indexOf(order[k])]
+ }
+ if(!black){
+  g.save();g.translate(480,270);g.scale(.6+v[7]/128,.6+v[7]/128)
+  for(let j=0;j<52;j++){
+   let x=j/52,r=20+((x+phase/12)%1)*490,angle=x*tau+phase*.32
+   g.strokeStyle='rgb('+rgb((hue+x*.22+mid*.15)%1,level).join(',')+')';g.lineWidth=1+high*5+depth*2
+   g.beginPath()
+   for(let i=0;i<=120;i++){
+    let q=i/120,b=q*tau,d=r*(1+.19*depth*Math.sin(b*(3+scene)+angle*3)+bass*.14)
+    if(mode===0)g.lineTo(d*Math.cos(b+angle),d*Math.sin(b+angle))
+    if(mode===1)g.lineTo((q-.5)*1400,(x-.5)*900+Math.sin(q*15+angle*3)*100*(depth+bass))
+    if(mode===2)g.lineTo(Math.cos(b*3+angle)*d,Math.sin(b*2+phase/3)*d*.7)
+    if(mode===3)g.lineTo(Math.cos(angle+q*depth)*q*620,Math.sin(angle+q*depth)*q*620*(.8+.2*Math.sin(q*20+phase)+high*.3))
+   }
+   g.stroke()
+  }
+  g.restore()
+ }
+ $('status').textContent=(black?'BLACKOUT':armed?'ART-NET TX':'PREVIEW')+'  /  '+Math.round(speed)+' BPM  /  '+bands.map(x=>Math.round(100*x)).join(' · ')
+ if(location.port==='8765'&&!busy&&t-lastSend>=40){
+  busy=true;lastSend=t
+  fetch('/dmx',{method:'POST',body:armed&&pat?frame:new Uint8Array(512),signal:AbortSignal.timeout(450)}).then(r=>{if(!r.ok)throw Error()}).catch(()=>{stop();say('Bridge disconnected')}).finally(()=>busy=false)
+ }
+ requestAnimationFrame(draw)
+}
+sync();requestAnimationFrame(draw)
+</script>

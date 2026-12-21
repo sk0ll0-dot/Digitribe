@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sk0ll0 Tek - how to code a boot menu app</title><style>body{background:#0d0f12;color:#7cffb2;margin:0;padding:24px}pre{font:16px/1.35 "DejaVu Sans Mono",Consolas,monospace;margin:0 auto;width:max-content;white-space:pre}figure{display:inline-block;margin:10px 14px;text-align:center}.row{text-align:center;margin:8px 0 18px}img{width:430px;image-rendering:pixelated;border:2px solid #489068}figcaption{color:#62ca8f;font:15px "DejaVu Sans Mono",monospace;margin-top:6px}@media(max-width:700px){img{width:90vw}pre{font-size:11px}}</style></head><body><pre>==================================================================================
+                        YOUR CODE  &gt;&gt;&gt;  BOOT MENU PAD 5
+           the dumbest possible guide to writing your own E2S app
+==================================================================================
+
+  .------------------------------------.    .------------------------------------.
+  |  BOOT MENU                         |    |  BOOT MENU                         |
+  |   1 DIGITRIBE    5 APP 05  &lt;- ??   |    |   1 DIGITRIBE    5 APP 05  &lt;- YOU  |
+  |   2 GAMES        6 APP 06          |    |   2 GAMES        6 APP 06          |
+  |   3 VJ           7 APP 07          |    |   3 VJ           7 APP 07          |
+  |   4 TOUCH FX     8 APP 08          |    |   4 TOUCH FX     8 APP 08          |
+  &#x27;------------------------------------&#x27;    &#x27;------------------------------------&#x27;
+        PAD 5 FALLS BACK TO DIGITRIBE              PAD 5 STARTS YOUR PROGRAM
+
+  +-- HOW IT WORKS, IN 5 LINES --------------------------------------------------+
+  | Power on &gt; the boot menu (KORG/hacktribe/DGTBOOT.BIN) shows pads 1-8.        |
+  | You pick pad n &gt; it reads DGnAPP.BIN from the card root, checks it, runs it. |
+  | n = 1 is DGTAPP.BIN (Digitribe). 2, 3, 4 are taken. 5, 6, 7, 8 are FREE.     |
+  | Your app may bring a sound engine for the second chip: DGnEXT.BIN.           |
+  | Everything runs from RAM. Nothing is flashed. Card out = plain Hacktribe.    |
+  +------------------------------------------------------------------------------+
+
+  +-- YOU NEED ------------------------------------------------------------------+
+  | A Linux computer (or WSL on Windows) with Python 3                           |
+  | The ARM compiler   arm-none-eabi-gcc 12  (same as Freetribe uses)            |
+  | The DSP compiler   bfin-elf-gcc (uClinux Blackfin toolchain, as Freetribe)   |
+  | Python package     unicorn   (only for the simulator tests: pip install)     |
+  | Source/Hello-source-rev10.zip from this pack   &lt;- your starting point        |
+  | Your E2S with the Sk0ll0 Tek boot menu already working                       |
+  +------------------------------------------------------------------------------+
+
+  [1] UNPACK THE EXAMPLE
+      Unzip Hello-source-rev10.zip. Go into source/.
+      It is a complete app: &quot;Hello E2S&quot;. Pads beep, the Level knob draws a
+      bar, the dial counts, PLAY beeps, EXIT resets. ~60 lines of your code.
+      YOUR file is:   cpu/src/apps/monosynth/hello.h
+      Everything else is the shared engine. Leave it alone at first.
+
+  [2] TELL IT WHERE THE COMPILERS ARE
+      export ARM_ROOT=/where/arm/is/usr
+      export BFIN_BIN=/where/bfin/is/bin
+      (ARM_ROOT is the folder that has bin/arm-none-eabi-gcc inside.)
+
+  [3] BUILD
+      rm -rf cpu/build dsp/build out
+      python3 build.py &gt; log
+      python3 make_sd.py
+      You get:   out/SD-ROOT/DG5APP.BIN   (your program, 256 KB file)
+                 out/SD-ROOT/DG5EXT.BIN   (the sound engine, 256 KB file)
+      Error?  Read the end of &#x27;log&#x27;. It says the file and the line.
+
+  [4] TEST IT ON THE COMPUTER FIRST
+      python3 hello_test.py
+      It checks DG5APP.BIN exactly like the boot menu will (size, header,
+      CRC), then runs YOUR real compiled code in a simulated E2S: presses
+      pads, turns knobs, and saves screenshots to cpu/build/lcd76/.
+      PASS = go on.  Anything else = fix it before it touches your E2S.
+
+  [5] COPY TO THE CARD
+      Power off. Card in the computer.
+      Copy DG5APP.BIN and DG5EXT.BIN to the card ROOT (next to DGTAPP.BIN).
+      Touch nothing else. Eject safely.
+
+  [6] RUN IT
+      Card in, power on, USB unplugged. Boot menu: press pad 5
+      (or dial to APP 05 and press PLAY). Hello E2S starts.
+      To go back: power off, power on, pick another pad.
+
+  +-- IF IT GOES WRONG ----------------------------------------------------------+
+  |    Your app can NOT brick the E2S. It lives on the card and in RAM only.     |
+  |                                                                              |
+  |    Broken or missing DG5APP.BIN  -&gt;  the menu starts Digitribe instead.      |
+  |    App freezes  -&gt;  switch off (pull the plug if the button does nothing).   |
+  |    Menu weird   -&gt;  card out, power on: plain Hacktribe. Card is the issue.  |
+  |                                                                              |
+  |    NEVER replace SYSTEM.VSB or anything KORG made to &quot;fix&quot; your app.         |
+  |    Margaret Thatcher is still watching from the last tutorial.               |
+  +------------------------------------------------------------------------------+
+
+==================================================================================
+                    PART 2  -  NOW MAKE IT YOURS
+==================================================================================
+
+  [7] RENAME THE SLOT (pad 5 -&gt; pad 6, 7 or 8)
+      Want pad 6?  Change the name in 3 places, then build again:
+        cpu/src/apps/monosynth/card.h   &quot;DG5APP  BIN&quot; -&gt; &quot;DG6APP  BIN&quot;
+                                         &quot;DG5EXT  BIN&quot; -&gt; &quot;DG6EXT  BIN&quot;
+        make_sd.py                       DG5APP / DG5EXT -&gt; DG6APP / DG6EXT
+      (card.h names have two spaces: 8.3 file names, padded to 8+3.)
+      Use a slot nobody else uses, so one app never reads another&#x27;s files.
+
+  [8] THE SKELETON - every app has exactly these parts
+
+      .--------------------------------------------------------------------.
+      | t_status app_init(void)   ONCE at start                             |
+      |    if(!native_init())return ERROR;   card, screen, panel, sound     |
+      |    ft_register_panel_callback(TRIGGER_EVENT, my_pad);               |
+      |    ft_register_panel_callback(KNOB_EVENT,    my_knob);              |
+      |    ft_register_panel_callback(ENCODER_EVENT, my_dial);              |
+      |    ft_register_panel_callback(BUTTON_EVENT,  my_button);            |
+      |    return SUCCESS;                                                  |
+      |                                                                     |
+      | void app_run(void)        AGAIN AND AGAIN, forever                  |
+      |    if(shutdown86)return;                                            |
+      |    power50(); if(shutdown86)return;   power button handling         |
+      |    every ~33 ms: gfx_clear(); draw everything; done                 |
+      |    if(power_fade)power_overlay();     the fade when you power off   |
+      |                                                                     |
+      | static void games_save(void)   ONCE at power off                   |
+      |    save your stuff, or leave it empty  {}   (the name is fixed)     |
+      &#x27;--------------------------------------------------------------------&#x27;
+      Golden rule: callbacks only CHANGE NUMBERS. app_run DRAWS.
+      Never wait or loop for long anywhere: no sleep, no while(!pressed).
+
+  [9] THE PANEL - what your callbacks get
+
+      my_pad(pad, velocity, on)      pad 0-15 (pad 1 on the panel = 0)
+                                     on = 1 pressed, 0 released
+      my_knob(knob, value)           value 0-255
+          0 Level   2 Pitch   3 Resonance   4 EG   5 Mod Depth
+          6 Attack  8 Decay  10 Mod Speed       (KNOB_LEVEL, KNOB_PITCH ...)
+      my_dial(encoder, step)         step as signed: (int8_t)step  &gt;0 right,
+                                     &lt;0 left.  Encoder 0 = big VALUE dial
+      my_button(button, on)
+          0 REC   1 STOP   2 PLAY   3 TAP   6 MFX   7 HOLD   8 LEFT
+          9 MENU 10 SHIFT 12 RIGHT 13 EXIT 14 WRITE
+
+      Sk0ll0 Tek house rules, so every app feels the same:
+        dial = move,  knob = point at a row,  PLAY = OK,  EXIT = back
+
+  [10] THE SCREEN - 128 x 64 pixels, 1 = lit
+
+      gfx_clear()                    blank it
+      gfx_text(x, y, &quot;TEXT&quot;, 1)      6 px per letter, ~8 px tall.
+                                     The font has A-Z a-z 0-9 and basics,
+                                     NO &quot;!&quot; (write &quot;New best&quot;, not &quot;New best!&quot;)
+      gfx_fill(x, y, w, h, 1)        box (0 = erase)
+      gfx_pixel(x, y, 1)             one dot
+      number(buf, value)             number -&gt; text (buf: char buf[8])
+
+      Digitribe style in one line each (dtstyle.h):
+      dts_head(&quot;TITLE&quot;, &quot;right&quot;)     inverted title bar on top
+      dts_list(&quot;TITLE&quot;, &quot;right&quot;)     title + tribal side bands (menus)
+      dts_row(row, &quot;label&quot;, &quot;value&quot;, selected)   rows 0-4 of a list
+      dts_box(&quot;Line 1&quot;, &quot;Line 2&quot;)    framed pop-up (pause, game over)
+      dts_status(&quot;text&quot;)             rule + status line at the bottom
+
+      Backlight: apps run cyan. Leave it as the menu sets it, or
+      dev_lcd_set_backlight(0, 1, 1) to put it back to cyan.
+
+  [11] TIME
+      systick_get()                  milliseconds since start.
+      Do something every 500 ms:
+          if(systick_get() - lastTime &gt;= 500){ lastTime = systick_get(); ... }
+      Always subtract like that. It keeps working when the counter wraps.
+
+  [12] SOUND - the easy way: borrow the Games blip synth
+      Hello ships with it (DG5EXT.BIN). One call plays one note:
+          if(svc_dsp_ready())
+             ft_set_module_param(0, 0x4120,
+                 note | length&lt;&lt;8 | triangle&lt;&lt;16 | voice&lt;&lt;20 | glide&lt;&lt;21);
+      note 0-127 (60 = middle C), length in 4 ms steps (0-255),
+      triangle 0 = square / 1 = triangle, voice 0 or 1, glide 0 or 1.
+      ft_set_module_param(0, 0x4108, 0 or 1)   sound off / on
+      No DG5EXT.BIN on the card?  svc_dsp_ready() stays 0, the app still
+      runs, silently. Always check it before you send.
+      (Your own DSP engine: copy dsp/src/modules/monosynth/games_dsp.h,
+       it is plain C. The DSP is slow and small: integer maths only, and
+       no &quot;for(int i...&quot;: declare variables at the top. Advanced.)
+
+  [13] MIDI OUT
+      svc_midi_send_byte(0x90); svc_midi_send_byte(60); svc_midi_send_byte(100);
+      = note on, middle C, velocity 100, channel 1.
+
+  [14] SAVING (optional)
+      The apps never CREATE files on the card (that is how cards die).
+      You ship an empty 1024-byte save file; the app only rewrites the
+      older of its two checksummed copies inside it. Copy Games:
+        rec2.h            the save/load code (rec2_load / rec2_save)
+        mkrec2.py         makes the empty file:  blank(&#x27;MYSAVE00&#x27;)
+        card.h            find &quot;MYSAVE00DAT&quot; like it finds &quot;GAMESCORDAT&quot;
+      Up to 496 bytes per save. Save a short moment after a change and in
+      games_save(), not 30 times a second.
+
+  [15] MEMORY - the only real limits
+      Program:   at most 130560 bytes. Hello uses 94424: ~36 KB is yours.
+                 make_sd.py stops you if it is too big.
+      Big arrays: put them in the big RAM bank, not in normal RAM:
+                 static uint8_t big[20000] __attribute__((section(&quot;.dtbank&quot;)));
+      Stack:     keep local variables small (under 128 bytes per function).
+                 The build warns you when a function uses more.
+                 Big things = static, never local.
+
+  +-- WARNING -------------------------------------------------------------------+
+  | !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!             |
+  |                                                                              |
+  | If your app blocks in a callback, waits in a loop, or puts a 40 KB           |
+  | array on the stack, the E2S will freeze, Margaret Thatcher will rise         |
+  | from the dead, and she WILL review your code. Out loud. In public.           |
+  |                                                                              |
+  | Callbacks change numbers. app_run draws. Nothing ever waits.                 |
+  |                                                                              |
+  | !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!             |
+  +------------------------------------------------------------------------------+
+
+  [16] YOUR FIRST CHANGE (do this now, 2 minutes)
+      In hello.h, in hello_pad, change   blip(48+pad);   to   blip(60+pad*2);
+      Build [3], test [4], copy [5]. Higher notes on every pad. You are
+      now an E2S firmware developer. Put it on your CV.
+
+  [17] OPTIONAL: PUT YOUR NAME ON THE MENU (instead of APP 05)
+      This changes the boot menu itself. Back up DGTBOOT.BIN first.
+      Source/BootMenu-source-rev6.zip &gt; labels.txt, line 5 = pad 5.
+      Max 9 characters: A-Z 0-9 space and &gt; . - : ?
+      sh build.sh  -&gt;  beat.bin  -&gt;  copy it to the card as
+      KORG/hacktribe/DGTBOOT.BIN.
+      Checked here: the unchanged source rebuilds byte for byte the
+      DGTBOOT.BIN in this pack, and a renamed label builds. A renamed
+      menu has not been tried on an E2S yet. If the menu misbehaves: put
+      your backup DGTBOOT.BIN back. Card out = Hacktribe, always.
+
+  +-- CHEAT SHEET ---------------------------------------------------------------+
+  | edit hello.h &gt; build.py &gt; make_sd.py &gt; hello_test.py &gt; copy 2 files &gt; pad 5  |
+  | callbacks change numbers, app_run draws, nothing ever waits                  |
+  | check svc_dsp_ready() before sound, keep locals small, big arrays .dtbank    |
+  | never touch SYSTEM.VSB, never create files from the app                      |
+  +------------------------------------------------------------------------------+
+
+  * Checked on this side: the Hello example builds, its DG5APP.BIN passes
+    the boot menu&#x27;s checks, and it runs in the simulator (Tests/Hello-rev10.txt).
+    Not yet run on a real E2S: try it and tell what you see.
+  * License: AGPL-3.0-or-later, like Freetribe. Share your source with your app.
+
+  Sk0ll0 Tek  -  E2S apps rev10  -  built on Freetribe (AGPL-3.0) and Hacktribe
+==================================================================================
+</pre></body></html>

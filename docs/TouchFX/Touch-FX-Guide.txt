@@ -1,0 +1,130 @@
+SK0LL0 TEK  /  TOUCH FX 01  /  E2S SLOT 4
+Experimental live processor · 48 kHz · two chains · four inserts
+
+FIRST LISTEN
+Touch-FX-demo.wav is a host render of the same DSP code with an original
+synthetic loop. It is not a recording from an Electribe. Preview gain +5 dB.
+00–04  Dry loop
+04–08  Linked filter sweep and chorus
+08–12  Drums left through Drive, melody right through Phaser and Echo
+12–16  One source split into driven lows and flanged highs with Dub
+16–20  Drive > Phaser > Lowpass > Echo, final B sent to both outputs
+
+INSTALL ON A SPARE CARD
+Requires an E2S that boots Digitribe from the SD card (see README-ALL-rev9).
+Keep a working card untouched. Power down fully before handling cards.
+Copy SD-ROOT/DG4APP.BIN and SD-ROOT/DG4EXT.BIN to the root of a spare
+working FAT32 Digitribe card. Keep these two files together as a matched
+pair. Back up previous slot 4 files. Leave DGTAPP.BIN and DGTEXT.BIN alone.
+The boot menu of this pack already labels pad 4 Touch FX.
+Eject safely and boot with USB disconnected. Tap pad 4 while the selector
+is visible. Hold power to shut down. Reboot on pad 1 to return to music.
+No internal flash update. Touch FX runs separately from the sequencer.
+
+CONNECT
+Start with the speakers muted, output volume low and effects bypassed.
+Use line-level signals only. The E2S has one stereo 3.5 mm TRS Audio In.
+Tip carries left, ring carries right and sleeve is common ground.
+Stereo source     Connect stereo line out to stereo Audio In.
+Two mono sources  Use a stereo breakout, one 3.5 mm TRS to two mono TS
+                  plugs. Source A goes to tip and source B goes to ring.
+One mono source   Feed tip only and choose L SPLIT. Leave ring unconnected
+                  at the breakout, or use R SPLIT for a right-side source.
+A headphone duplicator does not separate channels. Never join two outputs
+with a passive summing cable. Use a mixer for balanced or hot sources if
+needed. The two sides share analog input gain. Digital trims cannot repair
+clipped input. Never feed an output back into its own input or mixer send.
+Use both main outputs to hear separate chains. Start at low monitor level.
+An exclamation mark replaces L or R at near-full input. Reduce source level.
+
+FIRST PATCH
+1. Start a stereo loop. Confirm L and R meters, then gently raise monitoring.
+2. DRY passes physical L/R with master attenuation. Play toggles ON / DRY.
+   Stop or Exit returns to DRY. Bypass is audible, not a mute.
+3. Default stereo has matched lowpass filters in A1 and B1. Sweep the
+   touchpad horizontally for cutoff and vertically for emphasis. The first
+   full sweep teaches the two axes their range. Hold freezes XY edits.
+4. Select A2 with Shift + pad 2. Tap pad 3 for echo. Tap tempo twice.
+   Raise Mod Depth for more wet signal. The matching B2 changes with it.
+5. Turn levels down before rerouting. A route or output change resets tails.
+   Settings last until power-off. There is no patch storage in this build.
+
+ROUTING
+Hold Shift to see the routing page. Tap a pad while still holding Shift.
+1 A1   2 A2   3 B1   4 B2     Select an insert. Underline shows selection.
+5 STEREO   L > A1 > A2 > left. R > B1 > B2 > right. Edits linked.
+6 DUAL     Same signal path with independent edits and input trims.
+7 L SPLIT  Left feeds both chains. Right input ignored.
+8 R SPLIT  Right feeds both chains. Left input ignored.
+9 A > B    A receives left. Decay blends B input from right to processed A.
+10 B > A   B receives right. Decay blends A input from left to processed B.
+11 L BANDS Left splits into low A and residual high B. Decay moves cutoff.
+12 A/B     A to left and B to right.
+13 SUM     Average A and B to both outputs.
+14 A       Only processed A on both outputs.
+15 B       Only processed B on both outputs.
+16 DRY     Return to original stereo inputs.
+
+Four effects in series from one source
+Connect on the left. Shift + 9, turn Decay fully up and select Shift + 15.
+Use Shift + 1 through 4 to program A1, A2, B1 and B2. With Play on, the
+signal runs through all four effects and comes out on both sides.
+At intermediate SEND, B also receives its own physical source. This is a
+crossfade. It avoids an uncontrolled feedback loop. Reverse with Shift + 10,
+full Decay and Shift + 14 for a right-side source.
+
+Parallel wet and dry
+Shift + 7. Set A1 and A2 to Off. Put Echo and Phaser on B1 and B2.
+Use Shift + 12 for separate mixer returns or Shift + 13 to combine them.
+Stop returns raw physical L/R, so the original mono feed may move to one side.
+
+CONTROLS
+Menu cycles input routes. Left/right arrows cycle inserts.
+MFX toggles LINK. Enabling copies both inserts and the selected chain trim
+to the other side. Link mirrors edits. It does not sum audio.
+Level sets digital master V. Attack trims selected chain G.
+Pitch and Resonance set X and Y. Mod Depth sets insert wet percentage W.
+Decay sets SEND or band split. EG chooses A/B, SUM, A only or B only.
+Tap sets Echo or Dub time. Intervals above 641 ms are halved to fit.
+XY stays at its last setting after release. Hold locks the pad only.
+Pad 16 clears the selected effect. The other slots keep playing.
+
+PAD   EFFECT       X                          Y
+01    Lowpass      Cutoff                     Edge emphasis
+02    Highpass     Cutoff                     Edge emphasis
+03    Echo         Delay 4–641.5 ms           Feedback
+04    Dub          Dark delay 4–641.5 ms      Feedback
+05    Flanger      Rate                       Sweep depth
+06    Chorus       Rate                       Sweep depth
+07    Phaser       Rate                       Feedback
+08    Drive        Saturation                 Brightness
+09    Crush        Sample hold                Bit reduction
+10    Tremolo      Rate                       Depth
+11    Gate         Rate                       Closed portion
+12    Freeze       Loop 0.7–80 ms             Low records, high repeats
+13    Ring         Carrier frequency          Modulation amount
+14    Comb         Resonant pitch             Feedback
+15    Edge         Attack emphasis            Clip amount
+16    Off          Pass through               Pass through
+Dial  Reverb       Size (decay length)        Damping (high = darker)
+Dial  Pitch        -12 to +12 semitones       (not used)
+      Reverb and Pitch have no pad: turn the dial past Edge (or back past
+      Off). Pitch: X in the middle (~128) = no shift, each step of about
+      10.6 = one semitone. Simple two-tap shifter: expect a slight warble.
+
+Freeze needs roughly 86 ms of sound history. Echo and Dub use a reduced-rate
+delay buffer for longer repeats. Changing effect type clears its history.
+Use low levels before auditioning Drive, Comb and resonant sounds.
+
+HARDWARE CHECK
+Check dry stereo first. Send only L and then only R in DUAL mode. Verify
+meter and output separation, L SPLIT duplication, A > B at full SEND and
+Stop bypass. If the screen shows CHECK DG4EXT.BIN, re-copy the matching
+pair with the unit off. NO DSP REPLY means metering communication is stale.
+CPU means sustained late frames triggered dry protection. Stop playback,
+lower monitoring volume and power down. Restore the spare backup if needed.
+Report route, pads, X/Y/W, input side and meter behavior with any fault.
+Bench tests cover emulated ARM, simulated Blackfin code and native DSP.
+No live physical E2S test. Panel mappings, codec gain, analog noise under
+load and end-to-end latency still need confirmation. Do not rely on this
+alpha for a show before checking your equipment.

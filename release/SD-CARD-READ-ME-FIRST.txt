@@ -1,0 +1,20 @@
+DIGITRIBE 92 ALPHA 7 FIX5 · SD CARD FILES · Sk0ll0 Tek
+
+Needs: an E2S or e2 synth that already has the Digitribe dual boot
+(make it once with Digitribe Studio 2.5 rev5, Dual boot tab).
+
+1. Back up your whole card.
+2. Copy everything inside SD-ROOT/ to the card root:
+     KORG/hacktribe/DGTBOOT.BIN   boot menu
+     DIGIBOOT.DGT, DGTLOG/        start marker + log folder (needed)
+     DGTAPP.BIN, DGTEXT.BIN       pad 1  Digitribe 92a7 fix5
+     DG2APP.BIN, DG2EXT.BIN       pad 2  Games
+     DG3APP.BIN                   pad 3  VJ
+     DG4APP.BIN, DG4EXT.BIN       pad 4  Touch FX
+3. NEW CARD ONLY: copy NEW-CARD-ONLY/* to the card root.
+   These are empty save files. On a card you already use they would
+   overwrite your patterns and scores: skip them.
+4. Card in while off, switch on. Pick an app with the knob or a pad, press PLAY.
+
+Checked: file check passes (headers, CRC, slots). Not hardware-tested:
+fix3-fix5 and anything on the e2 synth. Experimental.
