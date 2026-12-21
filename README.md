@@ -8,7 +8,7 @@
 
 # NONE OF THIS COULD HAVE BEEN DONE WITHOUT BANGCORRUPT BREAKING THE CHAINS OF THE ELECTRIBE IN THE FIRST PLACE, NEVER FORGET THIS
 
-Digitribe is alternative firmware for the KORG Electribe 2 Sampler (E2S) and Electribe 2 Synth (e2). Digitribe Studio is its desktop companion. It sets up the E2S, edits sounds, maps ten-hit kits, backs up projects and reads diagnostics. Studio never writes the E2S internal flash.
+Digitribe is alternative firmware for the KORG Electribe 2 Sampler (E2S) TESTED by sk0ll0 and Electribe 2 Synth (e2) TESTED by n1c0cr4nk. Digitribe Studio is its desktop companion. It sets up the E2S, edits sounds, maps ten-hit kits, backs up projects and reads diagnostics. Studio never writes the E2S internal flash. 
 
 ## 🆕 Digitribe 93a1 · DIGIBOOT — new SD card in 3 steps
 
