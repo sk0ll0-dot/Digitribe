@@ -4,7 +4,7 @@
 **Publisher: Sk0ll0 Tek** · **Digitribe 92 alpha 7 fix5** · boot menu + 8 apps · Studio 2.5 rev5 · Experimental
 
 **BUONASSSSEEEEEEEEEEEEEEEEERAAAA** 
-<img width="660" height="433" alt="image" src="https://github.com/user-attachments/assets/4c296bf8-0df4-49b7-8d9d-9f78cf854610" />
+<img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/232194a5-08ee-4403-ad24-cb0576cd7641" />
 
 # NONE OF THIS COULD HAVE BEEN DONE WITHOUT BANGCORRUPT BREAKING THE CHAINS OF THE ELECTRIBE IN THE FIRST PLACE, NEVER FORGET THIS
 
