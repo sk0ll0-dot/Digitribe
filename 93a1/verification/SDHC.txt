@@ -1,0 +1,48 @@
+mkfs.fat 4.2 (2021-01-31)
+fsck.fat 4.2 (2021-01-31)
+test/volume.img: 22 files, 650/976082 clusters
+pad 1 frames 8 end code 122 app 1 CRC 283EB6E9 armed True
+  simulated app write [16057] bytearray(b'DGT35 STEP 1 BOARD RETURNED PINMUX10 00000222\r\n       ')
+  simulated app write [16057, 16058] bytearray(b'DGT35 STEP 2 PANEL RETURNED MDSTAT 00001003\r\n         ')
+  simulated app write [16057, 16058, 16059] bytearray(b'DGT35 STEP 3 READY NONE 00000000\r\n                    ')
+pad 2 frames 8 end code 122 app 2 CRC 39393F59 armed True
+pad 3 frames 8 end code 122 app 3 CRC 204A359D armed True
+pad 4 frames 8 end code 122 app 4 CRC 7C053731 armed True
+no lcd frames 0 end code 122 app 1 CRC 283EB6E9 armed True
+timeout frames 11 end code 122 app 1 CRC 283EB6E9 armed True
+dial/play frames 9 end code 122 app 2 CRC 39393F59 armed True
+empty pad frames 10 end code 85 STOP 85
+knob/play frames 9 end code 122 app 3 CRC 204A359D armed True
+no backlight frames 8 end code 122 app 4 CRC 7C053731 armed True
+no log frames 7 end code 122 app 1 CRC 283EB6E9 armed False
+short log frames 8 end code 122 app 1 CRC 283EB6E9 armed False
+used log frames 8 end code 122 app 1 CRC 283EB6E9 armed False
+safe frames 8 end code 80 STOP 80
+crc frames 12 end code 88 STOP 88
+marker frames 8 end code 83 STOP 83
+missing frames 10 end code 85 STOP 85
+fat frames 6 end code 75 STOP 75
+bad chain frames 12 end code 86 STOP 86
+64GB-FAT32 frames 8 end code 122 app 1 CRC 283EB6E9 armed True
+64GB-type07 frames 6 end code 76 STOP 76
+[0, 0, 8, 0, 0, 8] legacy frames 6 end code 69 STOP 69
+miss8 frames 9 end code 122 app 1 CRC 283EB6E9 armed True
+hc-retry frames 9 end code 122 app 1 CRC 283EB6E9 armed True
+[0, 0, 8, 55, 41, 0, 0, 8, 55, 41] sdsc frames 6 end code 89 STOP 89
+badcrc frames 6 end code 69 STOP 69
+cmd55 frames 6 end code 69 STOP 69
+readcrc frames 12 end code 69 STOP 69
+retry frames 9 end code 122 app 1 CRC 283EB6E9 armed True
+16GB frames 8 end code 122 app 1 CRC 283EB6E9 armed True
+16GB frames 8 end code 122 app 2 CRC 39393F59 armed True
+16GB frames 8 end code 122 app 3 CRC 204A359D armed True
+16GB frames 8 end code 122 app 4 CRC 7C053731 armed True
+All D3 tests passed.
+neither SD unavailable writes 0
+A SD unavailable writes 0
+AB-corrupt SD unavailable writes 0
+AB SD empty writes 0
+neither Auto PCM: SD unavailable writes 0
+AB Auto PCM: Loading PCM writes 0
+16GB image AB SD empty writes 0
+16GB image AB Auto PCM: Loading PCM writes 0

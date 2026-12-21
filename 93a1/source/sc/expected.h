@@ -1,0 +1,1 @@
+#define EXPECTED_CRC 0xb9ff0952u

@@ -1,0 +1,24 @@
+mkfs.fat 4.2 (2021-01-31)
+loader old code 122 read count 645
+app old DSP matched saves mapped PCM ready save sector 13385 verified
+A/B session payload verified, header preserved
+loader new code 122 read count 645
+app new DSP matched saves mapped PCM ready save sector 13385 verified
+A/B session payload verified, header preserved
+loader mbr code 122 read count 646
+app mbr DSP matched saves mapped PCM ready save sector 15433 verified
+A/B session payload verified, header preserved
+loader HC code 89 read count 0
+app HC refused
+loader badcsd code 89 read count 0
+app badcsd refused
+loader bad8 code 69 read count 0
+app bad8 refused
+loader reject16 code 89 read count 0
+app reject16 refused
+loader badfat code 75 read count 2
+loader mismatch code 91 read count 645
+All D4 simulations passed
+fsck.fat 4.2 (2021-01-31)
+test/after.img: 13 files, 2235/245271 clusters
+Extracted file checks passed
