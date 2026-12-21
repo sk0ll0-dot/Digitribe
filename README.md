@@ -12,7 +12,7 @@ Digitribe is alternative firmware for the KORG Electribe 2 Sampler (E2S) and Ele
 <img width="5120" height="3840" alt="IMG260514-172551-000014F" src="https://github.com/user-attachments/assets/6c89c8d5-2333-476c-b758-acfbf3c03b43" />
 ## Download
 
-All files are on the **[latest release](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest)**.
+All files are on the **[latest release](https://github.com/sk0ll0-dot/Digitribe/releases/latest)**.
 
 | File | What it is | Who needs it |
 |---|---|---|
