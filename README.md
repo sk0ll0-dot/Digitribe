@@ -16,10 +16,10 @@ All files are on the **[latest release](https://github.com/sk0ll0-dot/Digitribe/
 
 | File | What it is | Who needs it |
 |---|---|---|
-| [Digitribe-Studio-2.5-91r2-rev5-Windows.zip](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Windows.zip) · [Linux](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Linux.zip) · [macOS](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-macOS.zip) | **Studio**, the PC app: dual boot, USB boot, sounds, kits, backups | Everyone, once to install |
-| [Digitribe92a7-fix5-SD-CARD-rev2.zip](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/Digitribe92a7-fix5-SD-CARD-rev2.zip) | **SD card files**: boot menu, Digitribe 92 fix5, Games, VJ, Touch FX | New card, or adding the boot menu |
-| [Digitribe92a7-fix5-UPDATE-rev2.zip](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/Digitribe92a7-fix5-UPDATE-rev2.zip) | **USB update** to 92 fix5, with its updater page | Already on Digitribe 88–92 |
-| [SHA256SUMS-v92a7-fix5-rev2.txt](https://github.com/sk0ll0-dot/Digitribe-Electribe-2-REBORN/releases/latest/download/SHA256SUMS-v92a7-fix5-rev2.txt) | Checksums | Optional |
+| [Digitribe-Studio-2.5-91r2-rev5-Windows.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Windows.zip) · [Linux](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-Linux.zip) · [macOS](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe-Studio-2.5-91r2-rev5-macOS.zip) | **Studio**, the PC app: dual boot, USB boot, sounds, kits, backups | Everyone, once to install |
+| [Digitribe92a7-fix5-SD-CARD-rev2.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe92a7-fix5-SD-CARD-rev2.zip) | **SD card files**: boot menu, Digitribe 92 fix5, Games, VJ, Touch FX | New card, or adding the boot menu |
+| [Digitribe92a7-fix5-UPDATE-rev2.zip](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/Digitribe92a7-fix5-UPDATE-rev2.zip) | **USB update** to 92 fix5, with its updater page | Already on Digitribe 88–92 |
+| [SHA256SUMS-v92a7-fix5-rev2.txt](https://github.com/sk0ll0-dot/Digitribe/releases/latest/download/SHA256SUMS-v92a7-fix5-rev2.txt) | Checksums | Optional |
 
 No KORG firmware, `SYSTEM.VSB` or Hacktribe patch is included. Get them from [KORG Support](https://www.korg.com/us/support/download/) and the [Hacktribe repository](https://github.com/bangcorrupt/hacktribe).
 
