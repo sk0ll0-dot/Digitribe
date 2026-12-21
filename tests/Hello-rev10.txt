@@ -1,0 +1,5 @@
+== hello_test.py
+DG5APP.BIN passes the boot menu checks: 94424 bytes, 36136 free, crc 7321A875
+PASS Hello E2S: starts, pad 5 shows and plays note 52, Level knob bar, dial counts both ways, PLAY beep, EXIT reset
+== boot menu rebuild (Source/BootMenu-source-rev6.zip, sh build.sh)
+beat.bin is byte-identical to SD-ROOT/KORG/hacktribe/DGTBOOT.BIN; with labels.txt line 5 = HELLO it builds (8192 bytes, DGB1 trailer). Renamed menu not run on hardware.

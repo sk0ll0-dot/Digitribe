@@ -1,0 +1,42 @@
+== t4test.py
+PASS T4: dial reaches REVERB and PITCH and wraps, kinds 16/17 sent with bit 28, low kinds without
+== t3test.py
+PASS T3: tap 120/150/60 BPM, Echo delay = beat (halved above 641 ms), Tremolo and Gate
+     cycle = beat within 5 %, MIDI clock 100 BPM overrides tap, XY cannot move a
+     synced X, sync off frees it, synced values sent to the DSP
+     + snapshot recall re-applies sync
+== t2test.py
+PASS T2: blank file loads, save writes one sector, reboot reloads, A/B alternation,
+     failed write keeps last good copy, torn newest falls back, two bad copies or
+     no file = RAM only and no writes
+== snaptest.py
+PASS snapshots: store, recall restores inserts+routing, all params resent, empty slot safe, pads 9-16 ignored
+== nav_test.py
+PASS dial picks effect (both ways), SHIFT + dial picks routing
+== testfx.py
+PASS ARM panel, DSP handoff from FAT32, redundant image recovery, rejection of two corrupt copies, no card writes, XY lock, link, 7 routings and 4 outputs
+== t4dsp.c (host gcc)
+reverb: energy first 0.2 s 232476502, last 0.2 s 776, peak 2480
+reverb size: late energy X=40 4385, X=250 3509619
+pitch X=0: spectral peak 224 Hz (want 220)
+pitch X=133: spectral peak 440 Hz (want 440)
+pitch X=255: spectral peak 872 Hz (want 880)
+PASS T4: reverb tail present and decaying, X = size, bounded; pitch -12/0/+12 spectral peak within 3 %
+== btest.c (host gcc)
+Effect 12 changed 16000 frames
+Effect 13 changed 15059 frames
+Effect 14 changed 14780 frames
+Effect 15 changed 214 frames
+Effect 16 changed 15571 frames
+Effect 17 changed 15404 frames
+PASS effect activity, silent channel isolation, echo decay, randomized bounds, dry overload fallback
+== t4hash.c host gcc vs Blackfin bfin-elf-run (integer DSP output, FNV hash)
+reverb hash F7661FCD
+pitch X=0 hash AEED0A15
+pitch X=133 hash C678B99D
+pitch X=255 hash 3C0E1065
+pitch X=60 hash 4831406D
+pitch X=200 hash 4500CBB5
+all four inserts reverb/pitch hash 0386B8B5
+IDENTICAL on both (5.6 s on the Blackfin simulator). The float analysis in t4dsp.c runs on host only: same output bits, so the same results.
+btest.c on Blackfin: not rerun in rev10 (host PASS above).

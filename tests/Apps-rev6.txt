@@ -1,0 +1,10 @@
+VJ own suite: PASS 16 pads, 8 knobs, MIDI heartbeat
+VJ navigation: PASS dial picks action, PLAY fires, STOP blackout
+VJ startup through main(): APP STARTS after 4 kernel steps (40 ms)
+Touch own suite: PASS ARM panel, DSP handoff from FAT32, redundant image recovery, rejection of two corrupt copies, no card writes, XY lock, link, 7 routings and 4 outputs
+Touch navigation: PASS dial picks effect (both ways), SHIFT + dial picks routing
+Touch startup through main(): APP STARTS after 4 kernel steps (40 ms)
+Games-01 own suite: PASS controls, match, row, growth, pause, autosave, torn record, death, hatch, read-only, invalid and absent SD
+Games-01 navigation: PASS dial, knob, PLAY start/pause/action, EXIT back (menu and Tribogochi)
+Games-01 startup through main(): APP STARTS after 4 kernel steps (40 ms)
+Touch startup, DSP never answers: APP STARTS after 502 kernel steps (5020 ms)

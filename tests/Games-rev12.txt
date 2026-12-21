@@ -1,0 +1,14 @@
+== g4test.py
+PASS G4: Pad Echo from menu row 5 (knob, PLAY), phrase shown, 6 rounds repeated,
+     pause holds timer, wrong pad and 3 s timeout end, best in GAMESCOR slot 4,
+     old 16-byte record compatible, other bests untouched, pads 9-14 ignored
+== g3test.py
+PASS G3: DSP image from DG2EXT.BIN (never DGTEXT), snake eat blip, game-over glide,
+     MFX mutes everything, pet care chirp
+== g2test.py
+PASS G2: new best saved (one sector), lower score not saved, Snake, Rally wins P1/P2,
+     reload after reboot, failed write keeps previous best, no file = RAM only
+== games_test.py
+PASS controls, match, row, growth, pause, autosave, torn record, death, hatch, read-only, invalid and absent SD
+== nav_test.py
+PASS dial, knob, PLAY start/pause/action, EXIT back (menu and Tribogochi)

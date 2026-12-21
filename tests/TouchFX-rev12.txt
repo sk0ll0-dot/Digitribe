@@ -1,0 +1,17 @@
+== t4test.py
+PASS T4: dial reaches REVERB and PITCH and wraps, kinds 16/17 sent with bit 28, low kinds without
+== t3test.py
+PASS T3: tap 120/150/60 BPM, Echo delay = beat (halved above 641 ms), Tremolo and Gate
+     cycle = beat within 5 %, MIDI clock 100 BPM overrides tap, XY cannot move a
+     synced X, sync off frees it, synced values sent to the DSP
+     + snapshot recall re-applies sync
+== t2test.py
+PASS T2: blank file loads, save writes one sector, reboot reloads, A/B alternation,
+     failed write keeps last good copy, torn newest falls back, two bad copies or
+     no file = RAM only and no writes
+== snaptest.py
+PASS snapshots: store, recall restores inserts+routing, all params resent, empty slot safe, pads 9-16 ignored
+== nav_test.py
+PASS dial picks effect (both ways), SHIFT + dial picks routing
+== testfx.py
+PASS ARM panel, DSP handoff from FAT32, redundant image recovery, rejection of two corrupt copies, no card writes, XY lock, link, 7 routings and 4 outputs

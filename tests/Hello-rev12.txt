@@ -1,0 +1,2 @@
+DG5APP.BIN passes the boot menu checks: 94424 bytes, 36136 free, crc B47F6891
+PASS Hello E2S: starts, pad 5 shows and plays note 52, Level knob bar, dial counts both ways, PLAY beep, EXIT reset

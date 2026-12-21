@@ -1,0 +1,12 @@
+== usbtest.py
+PASS V5u: USB MIDI gets every message MIDI OUT gets (heartbeat, master, 16 tracks, commit, blackout), same order,
+     full status on every USB event; nothing queued before a USB host configures the E2S
+== vj3test.py
+PASS VJ02 V2+V3: SAFE start, 16-track running-status frame, independent lengths (16/7),
+     scene store, next-bar switch + one-bar blend, blackout cancels queue + latches,
+     STOP fades dark, MIDI clock 6/step, clock loss stops + needs Start,
+     bridge sim on 16 fixtures + blackout, show saved in 8 sectors, reload after reboot, cut-off save keeps last good copy
+== v4test.py
+PASS V4: DSP image from DG3EXT.BIN (never DGTEXT), polls levels, amount 0 = no effect,
+     high lifts base, mid shifts hue, stale analysis ignored, bass hit = all accents
+     while running only, blackout not overridden by audio

@@ -1,0 +1,20 @@
+== g4test.py
+PASS G4: Pad Echo from menu row 5 (knob, PLAY), phrase shown, 6 rounds repeated,
+     pause holds timer, wrong pad and 3 s timeout end, best in GAMESCOR slot 4,
+     old 16-byte record compatible, other bests untouched, pads 9-14 ignored
+== g3test.py
+PASS G3: DSP image from DG2EXT.BIN (never DGTEXT), snake eat blip, game-over glide,
+     MFX mutes everything, pet care chirp
+== g2test.py
+PASS G2: new best saved (one sector), lower score not saved, Snake, Rally wins P1/P2,
+     reload after reboot, failed write keeps previous best, no file = RAM only
+== games_test.py
+PASS controls, match, row, growth, pause, autosave, torn record, death, hatch, read-only, invalid and absent SD
+== nav_test.py
+PASS dial, knob, PLAY start/pause/action, EXIT back (menu and Tribogochi)
+== gdsp_test.c (host gcc)
+A4 square 200 ms: last sound at 9566 samples, 175 crossings, peak 5100
+A5 triangle 100 ms: 175 crossings, peak 5044
+two voices: peak 10200
+glide: 171 crossings first 0.1 s, 91 in the last 0.1 s
+PASS pitch (A4/A5), length, two voices bounded, glide one octave, off/volume silent, extremes

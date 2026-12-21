@@ -1,0 +1,23 @@
+Route 0 L 8404 R -4903
+Route 1 L 8404 R -4903
+Route 2 L 8404 R 8404
+Route 3 L -4903 R -4903
+Route 4 L 8404 R 8404
+Route 5 L -4903 R -4903
+Route 6 L 8403 R 0
+Effect 1 changed 1070 frames
+Effect 2 changed 16000 frames
+Effect 3 changed 16000 frames
+Effect 4 changed 16000 frames
+Effect 5 changed 14983 frames
+Effect 6 changed 11415 frames
+Effect 7 changed 12748 frames
+Effect 8 changed 16000 frames
+Effect 9 changed 1959 frames
+Effect 10 changed 14064 frames
+Effect 11 changed 12429 frames
+Effect 12 changed 16000 frames
+Effect 13 changed 15059 frames
+Effect 14 changed 14780 frames
+Effect 15 changed 214 frames
+PASS effect activity, silent channel isolation, echo decay, randomized bounds, dry overload fallback

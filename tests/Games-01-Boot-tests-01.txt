@@ -1,0 +1,33 @@
+PASS log-good         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-corrupt-APP  refused, code 88
+PASS log-foreign      boots slot A, 130240 bytes, CRC 668BD6E7, fast clock
+PASS pins             refused, code 67
+PASS disabled         refused, code 66
+PASS transition       refused, code 65
+PASS log-safe         refused, code 80
+PASS log-missing      refused, code 85
+PASS log-vector       refused, code 88
+PASS io               refused, code 69
+PASS no card          refused, code 69
+PASS log-padding      refused, code 88
+PASS log-length       refused, code 88
+PASS log-address      refused, code 88
+PASS log-ab-newer     boots slot B, 130240 bytes, CRC F707F794, fast clock
+PASS log-ab-older     boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-ab-wrap      boots slot B, 130240 bytes, CRC F707F794, fast clock
+PASS log-ab-badB      boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-ab-badA      boots slot B, 130240 bytes, CRC F707F794, fast clock
+PASS log-ab-both      refused, code 88
+PASS log-ab-tornB     boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-fastfail     boots slot A, 130240 bytes, CRC 92688A82 (fast read failed, retried slow)
+PASS log-key2         boots slot A, 94552 bytes, CRC DCC7B8AA, fast clock
+PASS log-key3         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-key4         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-key5         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-key6         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-key7         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-key8         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-fallback     boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-idle         boots slot A, 130240 bytes, CRC 92688A82, fast clock
+PASS log-pair         boots slot A, 130240 bytes, CRC 668BD6E7, fast clock
+ALL PASS

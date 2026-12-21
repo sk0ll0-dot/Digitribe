@@ -1,0 +1,31 @@
+== v4test.py
+PASS V4: DSP image from DG3EXT.BIN (never DGTEXT), polls levels, amount 0 = no effect,
+     high lifts base, mid shifts hue, stale analysis ignored, bass hit = all accents
+     while running only, blackout not overridden by audio
+== vj3test.py
+PASS VJ02 V2+V3: SAFE start, 16-track running-status frame, independent lengths (16/7),
+     scene store, next-bar switch + one-bar blend, blackout cancels queue + latches,
+     STOP fades dark, MIDI clock 6/step, clock loss stops + needs Start,
+     bridge sim on 16 fixtures + blackout, show saved in 8 sectors, reload after reboot, cut-off save keeps last good copy
+== vjdsp_test.c (host gcc)
+silence      bass   0 mid   0 high   0 hits 0
+60 Hz        bass  97 mid  23 high   2
+800 Hz       bass   2 mid 108 high  35
+6 kHz        bass   0 mid  42 high  94
+noise        bass   2 mid  12 high  25
+kicks 120bpm hits 8 in 4 s (8 kicks)
+steady 60 Hz hits 1 in 2 s (start only)
+full scale   peak L 255 R 255
+PASS band split (60 Hz/800 Hz/6 kHz/noise), one hit per kick, steady tone no stream,
+     gate, silent output, peak meter
+== vjdsp_test.c (Blackfin, bfin-elf-run)
+silence      bass   0 mid   0 high   0 hits 0
+60 Hz        bass  97 mid  23 high   2
+800 Hz       bass   2 mid 108 high  35
+6 kHz        bass   0 mid  42 high  94
+noise        bass   2 mid  12 high  25
+kicks 120bpm hits 8 in 4 s (8 kicks)
+steady 60 Hz hits 1 in 2 s (start only)
+full scale   peak L 255 R 255
+PASS band split (60 Hz/800 Hz/6 kHz/noise), one hit per kick, steady tone no stream,
+     gate, silent output, peak meter

@@ -1,0 +1,7 @@
+== vjtest.py
+PASS 16 pads, 8 knobs, MIDI heartbeat
+== nav_test.py
+PASS dial picks action, PLAY fires, STOP blackout
+== mainboot.py skipped
+APP STARTS after 4 kernel steps (40 ms)
+(VJ 01 never starts a DSP, so only the 'skipped' startup case applies, as in Tests/Apps-rev6.txt.)
