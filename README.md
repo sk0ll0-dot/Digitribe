@@ -3,7 +3,6 @@
 **Publisher: Sk0ll0 Tek** · **Digitribe 93a2** · experimental
 
 **BUONASSSSEEEEEEEEEEEEEEEEERAAAA** 
-<img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/232194a5-08ee-4403-ad24-cb0576cd7641" />
 
 # NONE OF THIS COULD HAVE BEEN DONE WITHOUT BANGCORRUPT BREAKING THE CHAINS OF THE ELECTRIBE IN THE FIRST PLACE, NEVER FORGET THIS
 
@@ -12,6 +11,9 @@
 One ZIP with everything: card files, installer page, VJ Studio, docs and source.
 
 ![Boot menu](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/BootMenu-rev1.png) ![VJ](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/VJ02-scenes-rev8.png) ![Games](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/Games-menu.png) ![Touch FX](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/TouchFX.png)
+<img width="1071" height="2933" alt="Digitribe-FX" src="https://github.com/user-attachments/assets/bf992120-0ef2-484e-9b20-4452720d4506" />
+<img width="1071" height="4990" alt="Digitribe-VJ-Studio" src="https://github.com/user-attachments/assets/55c53fa3-45d2-4481-a7ac-22b9f8df2da2" />
+<img width="1071" height="2980" alt="Digitribe-overview" src="https://github.com/user-attachments/assets/7db0fd3a-e3cb-4508-ba0b-0ebb5a2bcaa8" />
 
 ## On the card
 | Pad | App |
