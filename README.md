@@ -1,6 +1,17 @@
-# Digitribe 93a2
+# Digitribe · Electribe 2 REBORN
 
-**Sk0ll0 Tek** · KORG Electribe 2 Sampler (E2S) and Synth (e2) · SD card, FAT32, 4–32 GB · experimental
+**Publisher: Sk0ll0 Tek** · **Digitribe 93a2** · experimental
+
+**BUONASSSSEEEEEEEEEEEEEEEEERAAAA** 
+<img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/232194a5-08ee-4403-ad24-cb0576cd7641" />
+
+# NONE OF THIS COULD HAVE BEEN DONE WITHOUT BANGCORRUPT BREAKING THE CHAINS OF THE ELECTRIBE IN THE FIRST PLACE, NEVER FORGET THIS
+
+## ⬇ [Download Digitribe 93a2](https://github.com/sk0ll0-dot/Digitribe/releases/latest)
+
+One ZIP with everything: card files, installer page, VJ Studio, docs and source.
+
+![Boot menu](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/BootMenu-rev1.png) ![VJ](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/VJ02-scenes-rev8.png) ![Games](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/Games-menu.png) ![Touch FX](https://raw.githubusercontent.com/sk0ll0-dot/Digitribe/main/screens/TouchFX.png)
 
 ## On the card
 | Pad | App |
@@ -35,3 +46,6 @@ On the PC: open `VJ-PC/VJ.html` (details in `VJ-PC/README.md`). Connect USB, cli
 `docs/` overview, VJ Studio and FX sheets · `source/` app and boot loader source
 
 No KORG firmware or Hacktribe patch is included. Built on Freetribe by bangcorrupt and contributors. AGPL-3.0-or-later. Runs on Hacktribe 2.
+
+## Report a bug
+Write to **[sk0ll0tek@gmail.com](mailto:sk0ll0tek@gmail.com?subject=Digitribe%20bug%20report)**, subject *Digitribe bug report*: what you did, what happened, E2S or e2.
