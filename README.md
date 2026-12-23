@@ -7,6 +7,14 @@
 # NONE OF THIS COULD HAVE BEEN DONE WITHOUT BANGCORRUPT BREAKING THE CHAINS OF THE ELECTRIBE IN THE FIRST PLACE, NEVER FORGET THIS
 
 ## ⬇ [Download Digitribe 93a2](https://github.com/sk0ll0-dot/Digitribe/releases/latest)
+## E2S extras: DUUM, GAMEBOY, LOW END
+
+Three new boot menu apps, pads 5-7: **DUUM** (an FPS, solo/duel/co-op over
+MIDI), **GAMEBOY** (a Game Boy emulator with a ROM list), **LOW END** (a
+story game about a rave, with drum machine sound; built as "Second Shift"
+in this repo's source). Source, docs and install instructions are in the
+E2S-EXTRAS release. Tested in simulation; GAMEBOY save/sound confirmed on
+hardware, the rest not yet run on a real unit. Back up your card first.
 
 One ZIP with everything: card files, installer page, VJ Studio, docs and source.
 
