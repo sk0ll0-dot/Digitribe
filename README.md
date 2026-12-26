@@ -1,4 +1,4 @@
-<img width="1071" height="4732" alt="Digitribe-SHORTCUTS-93a2" src="https://github.com/user-attachments/assets/450aa347-f5e3-47b4-a881-011d13ef8c7c" />
+
 # Digitribe · Electribe 2 REBORN
 
 **Publisher: Sk0ll0 Tek** · **Digitribe 93a2** · experimental
