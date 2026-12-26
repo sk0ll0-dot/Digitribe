@@ -1,3 +1,4 @@
+<img width="1071" height="4732" alt="Digitribe-SHORTCUTS-93a2" src="https://github.com/user-attachments/assets/450aa347-f5e3-47b4-a881-011d13ef8c7c" />
 # Digitribe · Electribe 2 REBORN
 
 **Publisher: Sk0ll0 Tek** · **Digitribe 93a2** · experimental
@@ -22,6 +23,7 @@ One ZIP with everything: card files, installer page, VJ Studio, docs and source.
 <img width="1071" height="2933" alt="Digitribe-FX" src="https://github.com/user-attachments/assets/bf992120-0ef2-484e-9b20-4452720d4506" />
 <img width="1071" height="4990" alt="Digitribe-VJ-Studio" src="https://github.com/user-attachments/assets/55c53fa3-45d2-4481-a7ac-22b9f8df2da2" />
 <img width="1071" height="2980" alt="Digitribe-overview" src="https://github.com/user-attachments/assets/7db0fd3a-e3cb-4508-ba0b-0ebb5a2bcaa8" />
+<img width="1071" height="4732" alt="Digitribe-SHORTCUTS-93a2" src="https://github.com/user-attachments/assets/20ecfc03-3c7e-484f-9f56-1fad884b46e7" />
 
 ## On the card
 | Pad | App |
